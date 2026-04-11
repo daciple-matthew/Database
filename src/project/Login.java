@@ -17,33 +17,32 @@ public class Login extends javax.swing.JFrame {
      */
     public Login() {
         initComponents();
-        // Styling the Login Button (jButton1)
-// --- LOGIN BUTTON (jButton1) ---
+        this.setLocationRelativeTo(null);
+
 jButton1.setText("Login to Dashboard →");
 jButton1.setBackground(new java.awt.Color(0, 74, 173)); 
 jButton1.setForeground(java.awt.Color.WHITE);
 jButton1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
 
-// THESE 3 LINES KILL THE WINDOWS "GRAY" THEME
+
 jButton1.setUI(new javax.swing.plaf.basic.BasicButtonUI()); 
 jButton1.setContentAreaFilled(true);
 jButton1.setBorderPainted(false);
 
-// Add some height so it doesn't look squashed
+
 jButton1.setPreferredSize(new java.awt.Dimension(jButton1.getWidth(), 45));
 
-// --- REGISTER BUTTON (jButton2) ---
+
 jButton2.setText("Register New Account");
 jButton2.setBackground(new java.awt.Color(235, 237, 240)); 
 jButton2.setForeground(new java.awt.Color(0, 74, 173));
 jButton2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
 
-// KILL THE THEME FOR THIS ONE TOO
 jButton2.setUI(new javax.swing.plaf.basic.BasicButtonUI());
 jButton2.setContentAreaFilled(true);
 jButton2.setBorderPainted(false);
 
-// Make this one tall too
+
 jButton2.setPreferredSize(new java.awt.Dimension(jButton2.getWidth(), 45));
     }
 
@@ -76,6 +75,7 @@ jButton2.setPreferredSize(new java.awt.Dimension(jButton2.getWidth(), 45));
         jLabel11 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 102));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -121,13 +121,14 @@ jButton2.setPreferredSize(new java.awt.Dimension(jButton2.getWidth(), 45));
 
         jButton1.setBackground(new java.awt.Color(0, 51, 204));
         jButton1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        jButton1.setText("Login to Dashboard");
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("LOGIN TO DASHBOARD");
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 350, 30));
 
-        jLabel10.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         jLabel10.setText("New to Executive Architect?");
-        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 410, 190, -1));
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 410, 190, -1));
 
         jButton2.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jButton2.setForeground(new java.awt.Color(0, 0, 153));
@@ -158,28 +159,56 @@ jButton2.setPreferredSize(new java.awt.Dimension(jButton2.getWidth(), 45));
         jLabel11.setText("jLabel11");
         jPanel1.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 360, 400));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 6, Short.MAX_VALUE))
-        );
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 734, 506));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+
+java.sql.Connection conn = project.MyConnection.getConnection();
+
+try {
+
+    String sql = "SELECT * FROM users WHERE username=? AND password=?";
+    java.sql.PreparedStatement pst = conn.prepareStatement(sql);
+    
+    String user = jTextField1.getText();
+    String pass;
+    pass = new String(jPasswordField2.getPassword());
+    
+    pst.setString(1, user);
+    pst.setString(2, pass);
+    
+    java.sql.ResultSet rs = pst.executeQuery();
+    
+    if (rs.next()) {
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(null, 
+                "Are you sure you want to login?", "Confirm Login", 
+                javax.swing.JOptionPane.YES_NO_OPTION);
+        
+        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+            Dashboard dash = new Dashboard(); 
+            dash.setVisible(true);
+            dash.setLocationRelativeTo(null);
+            this.dispose(); 
+        }
+        
+    } else {
+  
+        javax.swing.JOptionPane.showMessageDialog(null, "Incorrect Credentials", "Access Denied", 2);
+    }
+    
+} catch (Exception e) {
+    javax.swing.JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+}
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+Registration reg = new Registration();
+reg.setVisible(true);
+reg.setLocationRelativeTo(null);
+this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
